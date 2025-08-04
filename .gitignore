@@ -1,0 +1,29 @@
+# Maven build output
+/target/
+
+# Logs
+*.log
+build_log.txt
+
+# OS junk files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE settings
+/.idea/
+/.vscode/
+/.settings/
+.classpath
+.project
+*.iml
+
+# Node/npm (if ever used)
+node_modules/
+npm-debug.log
+
+# Old/unused PDF export library
+src/main/resources/static/html2pdf.bundle.min.js
+
+# Font cache/temporary files (optional, if not custom)
+*.b64
