@@ -101,11 +101,11 @@ This document explains how each major operation works in the app, what code is c
 - Button triggers: `downloadResume()`
 - Function: `downloadResume()`
   - Clones the resume HTML into a hidden div.
-  - Uses **html2pdf.js** to generate a PDF.
+  - Uses **pdfmake** to generate a true text-based, ATS-friendly PDF.
+  - The PDF document structure and styling are built by the `buildPdfMakeDocDefinition()` function before passing to pdfmake.
 
 **Libraries Used:**  
-- `html2pdf.js` (JavaScript, frontend)
-- `jsPDF` (used by html2pdf.js)
+- `pdfmake` (JavaScript, frontend)
 
 **Common Issues & Solutions:**  
 - **Header left gap in PDF:**  
@@ -138,12 +138,11 @@ This document explains how each major operation works in the app, what code is c
     GEMINI_PROJECT_ID=your-project-id
     ```
 
-- **html2pdf.js:**  
-  - Used in the frontend to export HTML resumes as PDFs.
-  - Include via CDN in your HTML:
-    ```html
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    ```
+- **pdfmake:**  
+  - Used in the frontend to export resumes as styled, text-based PDFs.
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+  - **Note:** pdfmake replaced html2pdf.js for ATS-friendly, selectable, and more visually consistent PDF output.
   - If you see formatting issues, adjust CSS or use the `transform` trick as above.
 
 ---
@@ -163,7 +162,7 @@ This document explains how each major operation works in the app, what code is c
 | Upload Resume     | handleResumeFile         | POST        | /api/resume/upload       | ResumeController.uploadResume         | Apache PDFBox            |
 | Generate Resume   | generateResume           | POST        | /api/optimize-resume     | AIOptimizationController.optimizeResume → AIOptimizationService.optimizeResume | Google Gemini API        |
 | Edit Resume       | renderResumeEditor, saveResume | -           | -                        | -                                     | -                        |
-| Download as PDF   | downloadResume           | -           | -                        | -                                     | html2pdf.js, jsPDF       |
+| Download as PDF   | downloadResume, buildPdfMakeDocDefinition | -           | -                        | -                                     | pdfmake                 |
 
 ---
 

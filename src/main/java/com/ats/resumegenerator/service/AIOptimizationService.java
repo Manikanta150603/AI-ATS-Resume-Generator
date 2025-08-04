@@ -60,7 +60,7 @@ public class AIOptimizationService {
 "The JSON object MUST match this schema (example):\n" +
 "{\n" +
 "  \"fullName\": string,\n" +
-"  \"contactInfo\": string,\n" +
+"  \"contactInfo\": string, // MUST include all contact details present in the resume: email, mobile number, LinkedIn, GitHub (links or usernames), and any other contact method found. Do not omit any if present.\n" +
 "  \"summary\": string,\n" +
 "  \"technicalSkills\": {\n" +
 "    \"Programming Languages\": [string],\n" +
@@ -83,11 +83,16 @@ public class AIOptimizationService {
 "    \"duration\": string,\n" +
 "    \"responsibilities\": [string]\n" +
 "  }],\n" +
-"  \"education\": [{\n" +
-"    \"degree\": string,\n" +
-"    \"institution\": string,\n" +
-"    \"year\": string\n" +
-"  }],\n" +
+"  \"education\": [\n" +
+"    {\n" +
+"      \"degree\": string, // e.g., 'BTech', 'Diploma', 'SSC', etc.\n" +
+"      \"specialization\": string, // e.g., 'Mechanical Engineering', can be blank if not specified\n" +
+"      \"institution\": string,\n" +
+"      \"year\": string,\n" +
+"      \"score\": string // e.g., '8.2 CGPA', '91%', can be blank if not specified\n" +
+"    }\n" +
+"    // Repeat for each education entry found in the resume\n" +
+"  ],\n" +
 "  \"certifications\": [string],\n" +
 "  \"projects\": [{\n" +
 "    \"title\": string,\n" +
@@ -97,6 +102,9 @@ public class AIOptimizationService {
 "  \"additionalInfo\": string\n" +
 "}\n" +
 "\n" +
+"IMPORTANT for contactInfo: If the resume contains a mobile number, email, LinkedIn, GitHub (link or username), or any other contact method, you MUST extract and include ALL of them in the contactInfo field. Never omit any contact method present in the resume.\n" +
+"IMPORTANT: The above JSON is only an example of the structure. DO NOT copy these example values. Extract and use only the actual values found in the provided resume. If any field is missing in the resume, return it as an empty string, but always include all fields as shown.\n" +
+"Do NOT combine degree and specialization into a single field.\n" +
 "REPEAT: Output ONLY the JSON object above. DO NOT add any text, Markdown, or formatting before or after the JSON.\n" +
 "\nJob Description:\n" + jobDescription +
 (instructions != null && !instructions.trim().isEmpty() ? "\nUser Instructions:\n" + instructions.trim() : "") +

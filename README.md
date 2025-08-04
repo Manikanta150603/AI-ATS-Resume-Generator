@@ -11,7 +11,7 @@ A modern, AI-powered resume optimization tool built with **Spring Boot** (backen
 - **Custom Instructions**: Add extra guidance for the AI (e.g., emphasize leadership, remove a skill, etc).
 - **Grouped Skills**: Technical skills are grouped by category; soft skills shown as professional sentences.
 - **Live Resume Editor**: Inline, paper-styled editor for easy manual tweaks before saving or exporting.
-- **Beautiful PDF Export**: Download your resume as a styled, ATS-friendly PDF.
+- **Beautiful PDF Export**: Download your resume as a styled, ATS-friendly PDF using pdfmake.
 - **Responsive UI**: Works great on desktop and mobile.
 - **No Database**: In-memory processing, no persistence required.
 - **CORS Enabled**: Ready for frontend-backend integration.
@@ -73,7 +73,7 @@ A modern, AI-powered resume optimization tool built with **Spring Boot** (backen
 
 - **Skill Grouping**: Controlled by the Gemini prompt and backend schema.
 - **Styling**: Edit `index.html` CSS for branding or layout changes.
-- **PDF Export**: Uses `html2pdf.js` for client-side PDF generation.
+- **PDF Export**: Uses `pdfmake` for client-side, text-based PDF generation (ATS-friendly, selectable, and visually consistent). The PDF content and layout are built by the `buildPdfMakeDocDefinition()` function before being passed to pdfmake.
 
 ---
 
@@ -93,4 +93,4 @@ MIT (or your preferred license)
 
 ## Credits
 
-- Built with Spring Boot, Apache PDFBox, html2pdf.js, Font Awesome, and Google Gemini.
+- Built with Spring Boot, Apache PDFBox, pdfmake, Font Awesome, and Google Gemini.
