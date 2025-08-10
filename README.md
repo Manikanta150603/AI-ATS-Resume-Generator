@@ -1,6 +1,6 @@
 # ATS Resume Generator
 
-A modern, AI-powered resume optimization tool built with **Spring Boot** (backend) and a responsive **HTML/JS** frontend. Upload your resume, paste a job description, add custom instructions, and generate an ATS-optimized, beautifully formatted resume in seconds.
+AI-ATS-Resume-Generator is a modern, AI-powered resume optimization tool built with Spring Boot (backend) and a responsive HTML/JS frontend. Instantly generate an ATS-optimized, beautifully formatted resume for any job application: simply upload your existing resume, paste the target job description (JD), and add custom instructions. Leveraging Google Gemini AI, the application rewrites and enhances your resume in seconds—tailoring it for job relevance, ATS compatibility, and increased interview chances. Key features include grouped technical and soft skills, live inline resume editing, stylish PDF export, and a fast, database-free setup.
 
 ---
 
